@@ -205,7 +205,7 @@ export function aboutPage(): string {
     )}
     <section class="section about-split">
       <figure class="about-image reveal">
-        <img src="${url("images/hero-vr-man.svg")}" alt="Man reaching into a virtual world wearing a VR headset" />
+        <img src="${url("images/hero-vr-man.svg")}" alt="Stylish developer in a dark suit and sunglasses, black and white portrait" />
       </figure>
       <div class="about-copy reveal">
         <p class="eyebrow">WHO WE ARE</p>

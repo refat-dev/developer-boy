@@ -190,7 +190,7 @@ export function homePage(): string {
           <a class="btn btn-white" href="${url("services/")}">View Our Stack ${arrowRight}</a>
         </div>
         <figure class="hero-image">
-          <img src="${url("images/hero-vr-man.svg")}" alt="Man reaching into a virtual world wearing a VR headset" />
+          <img src="${url("images/hero-vr-man.svg")}" alt="Stylish developer in a dark suit and sunglasses, black and white portrait" />
         </figure>
       </div>
     </section>
