@@ -15,7 +15,8 @@ import {
   xIcon,
 } from "./icons";
 
-export type PageId = "home" | "services" | "projects" | "blog" | "about" | "contact";
+/** Page ids: the six main pages plus detail pages (see pages/detail.ts). */
+export type PageId = string;
 
 /** Nav structure exactly as on developerboy.kesug.com/agency/ */
 export const NAV: Array<{ id: PageId; label: string; href: string }> = [
@@ -66,37 +67,91 @@ export function header(active: PageId): string {
   </header>`;
 }
 
-/** One footer link column — the original repeats the nav in all four. */
-function footerColumn(title: string): string {
-  const links = NAV.map((item) => `<li><a href="${item.href}">${item.label}</a></li>`).join("");
-  return `<div class="footer-col"><h3>${title}</h3><ul>${links}</ul></div>`;
+/**
+ * Footer link columns. Each column has its own distinct links and
+ * every link lands on a real designed page (detail pages live in
+ * pages/detail.ts) — no repeated nav, no dead "#" links.
+ */
+const FOOTER_COLUMNS: Array<{ title: string; links: Array<[string, string]> }> = [
+  {
+    title: "Services",
+    links: [
+      ["Frontend Development", url("services/frontend/")],
+      ["Backend Development", url("services/backend/")],
+      ["WordPress Development", url("services/wordpress/")],
+      ["WooCommerce Stores", url("services/woocommerce/")],
+      ["Website Redesign", url("services/redesign/")],
+      ["Software & Cloud", url("services/software-cloud/")],
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      ["Agency Websites", url("solutions/agency-websites/")],
+      ["E-commerce Stores", url("solutions/ecommerce/")],
+      ["Business Websites", url("solutions/business-websites/")],
+      ["Landing Pages", url("solutions/landing-pages/")],
+      ["Web Applications", url("solutions/web-applications/")],
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      ["About Us", url("about-us/")],
+      ["Our Projects", url("projects/")],
+      ["Blog", url("blog/")],
+      ["Open Source & GitHub", url("community/open-source/")],
+      ["GitHub — refat-dev", "https://github.com/refat-dev"],
+      ["Start a Project", url("contact-us/")],
+    ],
+  },
+  {
+    title: "Guides",
+    links: [
+      ["HTML, CSS & JavaScript", url("guides/html-css-javascript/")],
+      ["Clean Code Guide", url("guides/clean-code/")],
+      ["Responsive Design", url("guides/responsive-design/")],
+      ["WordPress Guide", url("guides/wordpress/")],
+      ["Performance Guide", url("guides/performance/")],
+    ],
+  },
+];
+
+function footerColumn(column: (typeof FOOTER_COLUMNS)[number]): string {
+  const links = column.links
+    .map(([label, href]) => {
+      const external = href.startsWith("http");
+      const attrs = external ? ` target="_blank" rel="noopener"` : "";
+      return `<li><a href="${href}"${attrs}>${label}</a></li>`;
+    })
+    .join("");
+  return `<div class="footer-col"><h3>${column.title}</h3><ul>${links}</ul></div>`;
 }
 
 export function footer(): string {
   return `
   <footer class="site-footer">
-    <div class="footer-giant" aria-hidden="true">DEVELOPER</div>
     <div class="footer-grid">
       <div class="footer-brand">
         ${logo()}
         <p>Building Digital Experiences<br />That Make an Impact.</p>
       </div>
-      ${footerColumn("Services")}
-      ${footerColumn("Solutions")}
-      ${footerColumn("Community")}
-      ${footerColumn("Guides")}
+      ${FOOTER_COLUMNS.map(footerColumn).join("")}
     </div>
     <div class="footer-bar">
       <span>Copyright © 2026 Developer Boy</span>
       <span class="footer-credit">Developer of <a href="https://github.com/refat-dev" target="_blank" rel="noopener">MD Refat Sheikh</a></span>
       <span class="footer-socials">
-        <a href="#" aria-label="Facebook">${facebookIcon}</a>
-        <a href="#" aria-label="Instagram">${instagramIcon}</a>
-        <a href="#" aria-label="X">${xIcon}</a>
+        <a href="https://www.facebook.com/mdrefatsheikhh" target="_blank" rel="noopener" aria-label="Facebook">${facebookIcon}</a>
+        <a href="https://www.instagram.com/mdrefatsheikhh" target="_blank" rel="noopener" aria-label="Instagram">${instagramIcon}</a>
+        <a href="https://x.com/mdrefatsheikhh" target="_blank" rel="noopener" aria-label="X">${xIcon}</a>
         <a href="https://github.com/refat-dev" target="_blank" rel="noopener" aria-label="GitHub">${githubIcon}</a>
-        <a href="#" aria-label="LinkedIn">${linkedinIcon}</a>
+        <a href="https://www.linkedin.com/search/results/all/?keywords=MD%20Refat%20Sheikh" target="_blank" rel="noopener" aria-label="LinkedIn">${linkedinIcon}</a>
       </span>
     </div>
+    <!-- Giant wordmark sits at the very bottom of the footer, cropped
+         by the page edge — the dark-agency footer signature. -->
+    <div class="footer-giant" aria-hidden="true">DEVELOPER</div>
   </footer>
   <button class="back-to-top" data-back-to-top aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>

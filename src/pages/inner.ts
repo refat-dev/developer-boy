@@ -91,10 +91,10 @@ interface Project {
 
 const PROJECTS: Project[] = [
   { title: "Developer Boy Agency", category: "wordpress", label: "WordPress", image: url("images/hero-vr-man.svg"), text: "Black-and-white agency website with typing hero, glitch effects and an expanding gallery." },
-  { title: "Scalable Application Architecture", category: "backend", label: "Backend", image: url("images/gallery-laptop.svg"), text: "Architecture-first web platform engineered for performance and structured to evolve." },
+  { title: "Scalable Application Architecture", category: "backend", label: "Backend", image: url("images/gallery-architecture.svg"), text: "Architecture-first web platform engineered for performance and structured to evolve." },
   { title: "Advanced Rendering Experience", category: "frontend", label: "Frontend", image: url("images/gallery-rendering.svg"), text: "High-impact interface work focused on rendering speed and runtime performance." },
   { title: "Distributed Backend Systems", category: "backend", label: "Backend", image: url("images/gallery-backend.svg"), text: "Reliable distributed services with clean APIs and production-grade security." },
-  { title: "Data Architecture & Persistence", category: "backend", label: "Backend", image: url("images/gallery-clock.svg"), text: "Data infrastructure designed for integrity, speed and long-term growth." },
+  { title: "Data Architecture & Persistence", category: "backend", label: "Backend", image: url("images/gallery-data.svg"), text: "Data infrastructure designed for integrity, speed and long-term growth." },
   { title: "Immersive VR Product Page", category: "frontend", label: "Frontend", image: url("images/software-vr.svg"), text: "A bold product story page with scan-line motion and striking monochrome visuals." },
 ];
 
@@ -146,12 +146,12 @@ export function projectsPage(): string {
 
 /* ============================== BLOG ============================== */
 const POSTS = [
-  { title: "Build modern websites with clean code", category: "development", label: "Development", image: url("images/gallery-laptop.svg"), text: "Why clean, component-driven code makes websites faster to build, easier to maintain and ready to scale." },
-  { title: "Learn HTML CSS JavaScript for websites", category: "tutorials", label: "Tutorials", image: url("images/gallery-backend.svg"), text: "The core trio behind every website — and how to use them to create beautiful, responsive web pages." },
-  { title: "Create beautiful and responsive web pages", category: "design", label: "Design", image: url("images/gallery-rendering.svg"), text: "Responsive design, clean code, and performance built into every website, on every screen size." },
-  { title: "Develop powerful websites using modern technologies", category: "development", label: "Development", image: url("images/software-vr.svg"), text: "From scalable architectures to seamless API integrations — the modern stack, explained simply." },
-  { title: "Turn creative ideas into amazing websites", category: "design", label: "Design", image: url("images/hero-vr-man.svg"), text: "How abstract concepts become production-ready digital experiences, step by step." },
-  { title: "Grow your skills through regular practice", category: "tutorials", label: "Tutorials", image: url("images/gallery-clock.svg"), text: "Improve your coding skills every day with small, consistent, deliberate practice." },
+  { title: "Build modern websites with clean code", category: "development", label: "Development", image: url("images/extra-code.svg"), text: "Why clean, component-driven code makes websites faster to build, easier to maintain and ready to scale.", guide: "guides/clean-code/" },
+  { title: "Learn HTML CSS JavaScript for websites", category: "tutorials", label: "Tutorials", image: url("images/extra-code.svg"), text: "The core trio behind every website — and how to use them to create beautiful, responsive web pages.", guide: "guides/html-css-javascript/" },
+  { title: "Create beautiful and responsive web pages", category: "design", label: "Design", image: url("images/extra-responsive.svg"), text: "Responsive design, clean code, and performance built into every website, on every screen size.", guide: "guides/responsive-design/" },
+  { title: "Develop powerful websites using modern technologies", category: "development", label: "Development", image: url("images/software-vr.svg"), text: "From scalable architectures to seamless API integrations — the modern stack, explained simply.", guide: "guides/performance/" },
+  { title: "Turn creative ideas into amazing websites", category: "design", label: "Design", image: url("images/hero-vr-man.svg"), text: "How abstract concepts become production-ready digital experiences, step by step.", guide: "guides/clean-code/" },
+  { title: "Grow your skills through regular practice", category: "tutorials", label: "Tutorials", image: url("images/extra-responsive.svg"), text: "Improve your coding skills every day with small, consistent, deliberate practice.", guide: "guides/html-css-javascript/" },
 ];
 
 export function blogPage(): string {
@@ -178,7 +178,7 @@ export function blogPage(): string {
               <span class="tag">${post.label}</span>
               <h3>${post.title}</h3>
               <p>${post.text}</p>
-              <a class="link-arrow" href="${url("blog/")}">Read more ${arrowUpRight}</a>
+              <a class="link-arrow" href="${url(post.guide)}">Read more ${arrowUpRight}</a>
             </div>
           </article>`,
         ).join("")}

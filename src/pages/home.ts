@@ -113,10 +113,10 @@ export function softwareCloud(): string {
 /** Expanding accordion gallery panels, labels exactly as the original. */
 function gallery(): string {
   const panels = [
-    { image: url("images/gallery-laptop.svg"), alt: "Laptop glowing in the dark", title: "Scalable Application Architecture" },
-    { image: url("images/gallery-rendering.svg"), alt: "Crowd silhouettes under stage lights", title: "Advanced Rendering &amp; Runtime Performance" },
-    { image: url("images/gallery-backend.svg"), alt: "Developer working at a laptop in low light", title: "Distributed Backend Systems" },
-    { image: url("images/gallery-clock.svg"), alt: "Alarm clock close-up", title: "Data Architecture &amp; Persistence" },
+    { image: url("images/gallery-architecture.svg"), alt: "System architecture infrastructure in black and white", title: "Scalable Application Architecture" },
+    { image: url("images/gallery-rendering.svg"), alt: "Rendering and runtime performance visuals in black and white", title: "Advanced Rendering &amp; Runtime Performance" },
+    { image: url("images/gallery-backend.svg"), alt: "Server room corridor for distributed backend systems", title: "Distributed Backend Systems" },
+    { image: url("images/gallery-data.svg"), alt: "Database and storage infrastructure in black and white", title: "Data Architecture &amp; Persistence" },
   ];
   return `
   <section class="section engineering">

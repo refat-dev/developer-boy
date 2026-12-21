@@ -18,6 +18,10 @@ gradient DEVELOPER footer.
 | Blog | `/blog/` |
 | About Us | `/about-us/` |
 | Contact Us | `/contact-us/` |
+| Service detail pages | `/services/frontend/` · `/services/backend/` · `/services/wordpress/` · `/services/woocommerce/` · `/services/redesign/` · `/services/software-cloud/` |
+| Solution pages | `/solutions/agency-websites/` · `/solutions/ecommerce/` · `/solutions/business-websites/` · `/solutions/landing-pages/` · `/solutions/web-applications/` |
+| Guide pages | `/guides/html-css-javascript/` · `/guides/clean-code/` · `/guides/responsive-design/` · `/guides/wordpress/` · `/guides/performance/` |
+| Community | `/community/open-source/` |
 
 ## Tech stack
 
@@ -53,14 +57,17 @@ Live URL: https://refat-dev.github.io/developer-boy/
 index.html                  Home shell
 services/ projects/ blog/   Inner page shells (real URLs)
 about-us/ contact-us/
+services/*/ solutions/*/     Footer detail page shells
+guides/*/ community/*/
 src/
   main.ts                   Entry point — renders chrome + page, starts animations
   components.ts             Announcement bar, header, footer, CTA
   animations.ts             Typing, glitch lines, marquee helpers, gallery, filters…
-  icons.ts                  Inline SVG icon set
+  icons.ts                  Original brand icons (Simple Icons) as inline SVG
   style.css                 Design system + responsive rules
   pages/home.ts             Home page sections
   pages/inner.ts            Services / Projects / Blog / About / Contact
+  pages/detail.ts           Footer Services/Solutions/Guides detail pages (data-driven)
 public/images/              Site imagery
 ```
 

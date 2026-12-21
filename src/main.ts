@@ -20,6 +20,7 @@ import {
 } from "./animations";
 import { homePage } from "./pages/home";
 import { aboutPage, blogPage, contactPage, projectsPage, servicesPage } from "./pages/inner";
+import { DETAIL_PAGES, detailPage } from "./pages/detail";
 
 /** Hero typing phrases, exactly as seen cycling on the original home page. */
 const TYPING_PHRASES = ["Shipping Ideas", "Engineering Interfaces"];
@@ -38,7 +39,11 @@ function boot(): void {
   const app = document.querySelector<HTMLDivElement>("#app");
   if (!app) return;
 
-  app.innerHTML = `${header(page)}${PAGES[page]()}${footer()}`;
+  // Detail pages (footer Services/Solutions/Guides links) render from
+  // the data table in pages/detail.ts; main pages from PAGES above.
+  const isDetail = DETAIL_PAGES.some((entry) => entry.id === page);
+  const body = isDetail ? detailPage(page) : (PAGES[page] ?? PAGES.home)();
+  app.innerHTML = `${header(page)}${body}${footer()}`;
 
   // Start the animation engine (each init is a no-op when its
   // markup is not present on the current page).
