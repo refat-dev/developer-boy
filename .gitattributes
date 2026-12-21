@@ -1,0 +1,7 @@
+# Binary assets must not skew GitHub's language statistics.
+public/images/** linguist-generated=true
+*.jpg linguist-generated=true
+*.png linguist-generated=true
+*.mp4 linguist-generated=true
+dist/** linguist-generated=true
+*.svg linguist-generated=true

@@ -1,0 +1,1 @@
+{"description":"Developer Boy — agency website by MD Refat Sheikh. TypeScript + Vite multi-page build.","devDependencies":{"@types/node":"^26.6.12","typescript":"^5.7.2","vite":"^6.0.7"},"name":"developer-boy","private":true,"scripts":{"build":"tsc --noEmit && vite build","dev":"vite","preview":"vite preview","typecheck":"tsc --noEmit"},"type":"module","version":"1.0.0"}
