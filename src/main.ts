@@ -9,6 +9,7 @@ import { footer, header, type PageId } from "./components";
 import {
   initAnnouncement,
   initChrome,
+  initCloudCarousel,
   initContactForm,
   initCounters,
   initFaq,
@@ -57,6 +58,7 @@ function boot(): void {
   initFaq();
   initContactForm();
   initChrome();
+  initCloudCarousel();
 }
 
 boot();

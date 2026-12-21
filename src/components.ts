@@ -1,7 +1,7 @@
 /**
  * Developer Boy — shared page chrome.
  * Announcement bar, header/nav, giant DEVELOPER footer and the
- * blue back-to-top button are identical on every page of the
+ * floating WhatsApp button are identical on every page of the
  * original site, so they are rendered from here for all pages.
  */
 import { url } from "./base";
@@ -12,6 +12,7 @@ import {
   instagramIcon,
   linkedinIcon,
   logoMark,
+  whatsappIcon,
   xIcon,
 } from "./icons";
 
@@ -42,7 +43,7 @@ export function logo(href = url("")): string {
   return `
   <a class="logo" href="${href}" aria-label="Developer Boy — home">
     ${logoMark}
-    <span class="logo-text">Developer<br /><strong>Boy</strong></span>
+    <span class="logo-text">Developer <strong>Boy</strong></span>
   </a>`;
 }
 
@@ -138,6 +139,8 @@ export function footer(): string {
       </div>
       ${FOOTER_COLUMNS.map(footerColumn).join("")}
     </div>
+    <!-- Giant wordmark above the divider, over the copyright bar. -->
+    <div class="footer-giant" aria-hidden="true">DEVELOPER</div>
     <div class="footer-bar">
       <span>Copyright © 2026 Developer Boy</span>
       <span class="footer-credit">Developer of <a href="https://github.com/refat-dev" target="_blank" rel="noopener">MD Refat Sheikh</a></span>
@@ -149,13 +152,9 @@ export function footer(): string {
         <a href="https://www.linkedin.com/search/results/all/?keywords=MD%20Refat%20Sheikh" target="_blank" rel="noopener" aria-label="LinkedIn">${linkedinIcon}</a>
       </span>
     </div>
-    <!-- Giant wordmark sits at the very bottom of the footer, cropped
-         by the page edge — the dark-agency footer signature. -->
-    <div class="footer-giant" aria-hidden="true">DEVELOPER</div>
   </footer>
-  <button class="back-to-top" data-back-to-top aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
-  </button>`;
+  <a class="whatsapp-float" href="https://wa.me/8801768994472" target="_blank" rel="noopener"
+     aria-label="Chat on WhatsApp">${whatsappIcon}</a>`;
 }
 
 /** "Ready to Build Something Powerful?" closing CTA from the home page. */

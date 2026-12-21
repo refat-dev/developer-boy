@@ -87,26 +87,63 @@ export function stackCards(): string {
   </div>`;
 }
 
-/** Software & Cloud Engineering — two white cards around the VR image. */
+/** Small stroke icons for the Software & Cloud carousel cards. */
+const cloudIcons: Record<string, string> = {
+  architecture: '<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>',
+  api: '<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',
+  database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
+  devops: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+  security: '<path d="M12 3l7 2.6V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.6Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/>',
+  performance: '<path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.4"/>',
+  scale: '<path d="M4 20h16M6 20v-5M11 20V9M16 20v-8M21 20V5"/>',
+  deploy: '<path d="M12 15c5-4 6.5-9.5 6.5-13.5C15 1.5 9.5 3 6.5 8L4 13l5-2.5M6.5 8 3 9.5 5 14M12 15l-1.5 5L15 17.5M9 15c-1.8.6-3.4 2.4-4 6 3.6-.6 5.4-2.2 6-4"/>',
+};
+
+function cloudIcon(name: string): string {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cloudIcons[name]}</svg>`;
+}
+
+/**
+ * Software & Cloud Engineering — redesigned as a curved, draggable
+ * carousel. Cards loop right-to-left; dragging spins the arc faster
+ * with momentum, then it settles back into the auto-loop.
+ * Motion lives in animations.ts (initCloudCarousel).
+ */
 export function softwareCloud(): string {
+  const cards = [
+    { icon: "architecture", title: "Cloud Architecture", text: "Scalable system design on AWS, GCP and Azure — services, queues and storage shaped around your traffic, not the other way round.", tags: "AWS · GCP · Azure" },
+    { icon: "api", title: "APIs & Integrations", text: "Clean REST and GraphQL APIs, payment gateways, CRMs and third-party services connected with contracts that never break silently.", tags: "REST · GraphQL · Webhooks" },
+    { icon: "database", title: "Databases & Data", text: "PostgreSQL, MySQL, Redis and search indexes tuned for fast queries, safe migrations and data that stays consistent under load.", tags: "PostgreSQL · Redis · MySQL" },
+    { icon: "devops", title: "DevOps & CI/CD", text: "Docker containers, automated pipelines and infrastructure as code — every release tested, built and shipped the same way, every time.", tags: "Docker · GitHub Actions · IaC" },
+    { icon: "security", title: "Security & Reliability", text: "Authentication, encryption, backups and monitoring baked in from day one, so production stays safe and recoverable.", tags: "Auth · Backups · Monitoring" },
+    { icon: "performance", title: "Performance Engineering", text: "Caching layers, CDN delivery and runtime profiling that keep pages fast for the first visitor and the hundred-thousandth.", tags: "Caching · CDN · Profiling" },
+    { icon: "scale", title: "Scalability", text: "Horizontal scaling, load balancing and queue-based workers that grow with your business instead of falling over at peak time.", tags: "Load Balancing · Queues" },
+    { icon: "deploy", title: "Deployment & Support", text: "Zero-downtime deploys, staging environments and ongoing maintenance — launch day is calm, and so is every day after it.", tags: "Zero Downtime · Staging" },
+  ];
+  const items = cards
+    .map(
+      (card, i) => `
+      <article class="cloud-slide">
+        <div class="cloud-slide-top">
+          <span class="cloud-slide-icon">${cloudIcon(card.icon)}</span>
+          <span class="cloud-slide-number">0${i + 1}</span>
+        </div>
+        <h3>${card.title}</h3>
+        <p>${card.text}</p>
+        <span class="cloud-slide-tags">${card.tags}</span>
+        <a class="cloud-slide-link" href="${url("services/software-cloud/")}">Explore ${arrowUpRight}</a>
+      </article>`,
+    )
+    .join("");
   return `
   <section class="section software-cloud">
+    <p class="eyebrow reveal" style="text-align:center">SOFTWARE &amp; CLOUD</p>
     <h2 class="section-title reveal">Software &amp; Cloud Engineering</h2>
     <p class="section-sub reveal">Master the architecture, development, deployment, and infrastructure behind scalable, reliable, and production-ready software systems.</p>
-    <div class="cloud-grid">
-      <article class="cloud-card reveal">
-        <h3>Software Engineering &amp;<br />System Design</h3>
-        <p>Build scalable and maintainable software through system architecture, algorithms, clean code, concurrency, testing, and reliability-focused engineering practices.</p>
-      </article>
-      <figure class="cloud-image reveal">
-        <img src="${url("images/software-vr.svg")}" alt="Person wearing a VR headset with a green scan line" loading="lazy" />
-        <span class="scan-line" aria-hidden="true"></span>
-      </figure>
-      <article class="cloud-card reveal">
-        <h3>Cloud Computing &amp;<br />Infrastructure</h3>
-        <p>Design scalable cloud systems using containers, CI/CD, infrastructure as code, networking, automation, monitoring, and resilient deployment strategies.</p>
-      </article>
+    <div class="cloud-carousel reveal" data-cloud-carousel aria-label="Software and cloud engineering services — drag to explore">
+      <div class="cloud-track" data-cloud-track>${items}</div>
     </div>
+    <p class="cloud-hint reveal">Drag to spin — it loops on its own</p>
   </section>`;
 }
 
@@ -153,7 +190,7 @@ export function homePage(): string {
           <a class="btn btn-white" href="${url("services/")}">View Our Stack ${arrowRight}</a>
         </div>
         <figure class="hero-image">
-          <img src="${url("images/hero-vr-man.svg")}" alt="Man laughing while wearing a VR headset" />
+          <img src="${url("images/hero-vr-man.svg")}" alt="Man reaching into a virtual world wearing a VR headset" />
         </figure>
       </div>
     </section>

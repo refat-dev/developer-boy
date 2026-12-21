@@ -271,7 +271,7 @@ export function initContactForm(): void {
 }
 
 /* ------------------------------------------------------------------ */
-/* 10. Mobile nav toggle + blue back-to-top button                     */
+/* 10. Mobile nav toggle                                               */
 /* ------------------------------------------------------------------ */
 export function initChrome(): void {
   const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
@@ -280,16 +280,100 @@ export function initChrome(): void {
     const open = nav?.classList.toggle("is-open") ?? false;
     toggle.setAttribute("aria-expanded", String(open));
   });
-
-  const topButton = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
-  if (!topButton) return;
-  const onScroll = (): void => {
-    topButton.classList.toggle("is-shown", window.scrollY > 420);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  topButton.addEventListener("click", () =>
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }),
-  );
 }
 
+/* ------------------------------------------------------------------ */
+/* 11. Software & Cloud curved carousel                                */
+/*     Cards auto-loop right-to-left along a shallow 3D arc.          */
+/*     Dragging spins the arc with momentum; on release it eases       */
+/*     back to the gentle auto-loop speed. Mouse + touch via          */
+/*     Pointer Events, one rAF loop, transform-only updates.          */
+/* ------------------------------------------------------------------ */
+export function initCloudCarousel(): void {
+  const viewport = document.querySelector<HTMLElement>("[data-cloud-carousel]");
+  const track = document.querySelector<HTMLElement>("[data-cloud-track]");
+  if (!viewport || !track) return;
+
+  // Duplicate the card set so the loop wraps seamlessly.
+  const originals = Array.from(track.children) as HTMLElement[];
+  if (!originals.length) return;
+  originals.forEach((card) => track.appendChild(card.cloneNode(true)));
+  const cards = Array.from(track.children) as HTMLElement[];
+
+  const AUTO_SPEED = prefersReducedMotion ? 0 : -0.55; // px/frame, right-to-left
+  let offset = 0;
+  let velocity = AUTO_SPEED;
+  let setWidth = 0;
+  let dragging = false;
+  let lastX = 0;
+  let dragVelocity = 0;
+
+  const measure = (): void => {
+    // Width of one full card set (half the doubled track).
+    setWidth = track.scrollWidth / 2;
+  };
+  measure();
+  window.addEventListener("resize", measure);
+
+  viewport.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    lastX = event.clientX;
+    dragVelocity = 0;
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add("is-dragging");
+  });
+  viewport.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - lastX;
+    lastX = event.clientX;
+    offset += dx;
+    dragVelocity = dx; // px per move event, becomes spin momentum
+  });
+  const endDrag = (): void => {
+    if (!dragging) return;
+    dragging = false;
+    velocity = dragVelocity * 1.6; // fling: spin fast, then decay
+    viewport.classList.remove("is-dragging");
+  };
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+  // A drag must not trigger the card links on release.
+  viewport.addEventListener(
+    "click",
+    (event) => {
+      if (Math.abs(dragVelocity) > 2) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    },
+    true,
+  );
+
+  const frame = (): void => {
+    if (!dragging) {
+      offset += velocity;
+      // Momentum decays smoothly back to the auto-loop speed.
+      velocity += (AUTO_SPEED - velocity) * 0.035;
+    }
+    if (setWidth > 0) {
+      offset = ((offset % setWidth) + setWidth) % setWidth;
+      if (offset > 0) offset -= setWidth; // keep in [-setWidth, 0]
+    }
+    track.style.transform = `translate3d(${offset}px, 0, 0)`;
+
+    // Curve: each card tilts and dips by its distance from centre,
+    // like cards riding around a wide cylinder.
+    const centre = viewport.clientWidth / 2;
+    for (const card of cards) {
+      const cardCentre = card.offsetLeft + offset + card.offsetWidth / 2;
+      const dx = cardCentre - centre;
+      const tilt = Math.max(-34, Math.min(34, dx * -0.026));
+      const dip = Math.min(56, (dx * dx) / 9000);
+      const scale = Math.max(0.86, 1 - Math.abs(dx) / 5200);
+      card.style.transform =
+        `translateY(${dip.toFixed(1)}px) rotateY(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+    }
+    requestAnimationFrame(frame);
+  };
+  frame();
+}
