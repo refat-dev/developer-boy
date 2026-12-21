@@ -9,6 +9,7 @@ import { footer, header, type PageId } from "./components";
 import {
   initAnnouncement,
   initChrome,
+  initClickLogo,
   initCloudCarousel,
   initContactForm,
   initCounters,
@@ -59,6 +60,7 @@ function boot(): void {
   initContactForm();
   initChrome();
   initCloudCarousel();
+  initClickLogo(); // logo burst wherever the user clicks/taps
 }
 
 boot();

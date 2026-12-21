@@ -6,6 +6,7 @@
  * Pure TypeScript + requestAnimationFrame, no animation library.
  */
 import { ANNOUNCEMENTS } from "./components";
+import { logoMark } from "./icons";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -376,4 +377,94 @@ export function initCloudCarousel(): void {
     requestAnimationFrame(frame);
   };
   frame();
+}
+
+/* ------------------------------------------------------------------ */
+/* 12. Cursor click effect — the Developer Boy logo pops wherever     */
+/*     the user clicks/taps: logo scales in with a slight rotation,   */
+/*     a ring ripples out, sparkles burst, then the logo floats up    */
+/*     and fades (~820ms). Pure decoration: the burst layer is        */
+/*     pointer-events:none and listeners are passive, so links and    */
+/*     buttons are never blocked or delayed.                          */
+/* ------------------------------------------------------------------ */
+export function initClickLogo(): void {
+  if (prefersReducedMotion) return;
+
+  const MAX_ACTIVE = 12; // cap simultaneous bursts on rapid clicking
+  const MAX_MOVE = 8; // px — beyond this it was a drag/selection, not a click
+  const MAX_HOLD = 600; // ms — long-presses don't count as clicks
+  let active: HTMLElement[] = [];
+  let downX = 0;
+  let downY = 0;
+  let downAt = 0;
+  let downId: number | null = null;
+
+  const spawn = (x: number, y: number): void => {
+    // Keep rapid clicking pretty, not chaotic: drop the oldest burst.
+    while (active.length >= MAX_ACTIVE) active.shift()?.remove();
+
+    const burst = document.createElement("div");
+    burst.className = "click-burst";
+    burst.setAttribute("aria-hidden", "true");
+    burst.style.left = `${x}px`;
+    burst.style.top = `${y}px`;
+
+    // Expanding ripple rings (second one delayed, softer).
+    burst.innerHTML =
+      `<span class="click-burst-ring"></span>` +
+      `<span class="click-burst-ring is-delayed"></span>` +
+      `<span class="click-burst-logo">${logoMark}</span>`;
+
+    // Sparkle particles flying out in every direction.
+    const particles = 8;
+    for (let i = 0; i < particles; i++) {
+      const angle = (i / particles) * Math.PI * 2 + Math.random() * 0.5;
+      const distance = 34 + Math.random() * 26;
+      const dot = document.createElement("span");
+      dot.className = i % 3 === 0 ? "click-burst-particle is-spark" : "click-burst-particle";
+      dot.style.setProperty("--dx", `${(Math.cos(angle) * distance).toFixed(1)}px`);
+      dot.style.setProperty("--dy", `${(Math.sin(angle) * distance).toFixed(1)}px`);
+      dot.style.setProperty("--size", `${(3 + Math.random() * 3).toFixed(1)}px`);
+      burst.appendChild(dot);
+    }
+
+    document.body.appendChild(burst);
+    active.push(burst);
+    window.setTimeout(() => {
+      burst.remove();
+      active = active.filter((el) => el !== burst);
+    }, 900);
+  };
+
+  // Track the press, fire on release — so text-selection drags,
+  // carousel drags and scroll swipes never trigger the effect.
+  window.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (!event.isPrimary || event.button !== 0) return; // no right/middle click
+      downId = event.pointerId;
+      downX = event.clientX;
+      downY = event.clientY;
+      downAt = performance.now();
+    },
+    { passive: true },
+  );
+  window.addEventListener(
+    "pointerup",
+    (event) => {
+      if (event.pointerId !== downId || event.button !== 0) return;
+      downId = null;
+      const moved = Math.hypot(event.clientX - downX, event.clientY - downY);
+      if (moved > MAX_MOVE || performance.now() - downAt > MAX_HOLD) return;
+      spawn(event.clientX, event.clientY);
+    },
+    { passive: true },
+  );
+  window.addEventListener(
+    "pointercancel",
+    () => {
+      downId = null;
+    },
+    { passive: true },
+  );
 }
