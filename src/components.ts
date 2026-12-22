@@ -153,7 +153,7 @@ export function footer(): string {
       </span>
     </div>
   </footer>
-  <a class="whatsapp-float" href="https://wa.me/8801768994472" target="_blank" rel="noopener"
+  <a class="whatsapp-float" href="https://wa.me/8801000000000" target="_blank" rel="noopener"
      aria-label="Chat on WhatsApp">${whatsappIcon}</a>`;
 }
 
